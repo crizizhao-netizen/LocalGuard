@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  scrollbar-width: thin;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-slate-200/80 bg-white dark:border-slate-800 dark:bg-slate-900/80;
+  }
+  .panel-title {
+    @apply text-sm font-medium text-slate-700 dark:text-slate-200;
+  }
+  .muted {
+    @apply text-xs text-slate-500 dark:text-slate-400;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium;
+  }
+  .chip-normal {
+    @apply chip bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400;
+  }
+  .chip-warning {
+    @apply chip bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400;
+  }
+  .chip-danger {
+    @apply chip bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-400;
+  }
+  .chip-info {
+    @apply chip bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-400;
+  }
+}

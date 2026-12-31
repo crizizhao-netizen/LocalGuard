@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "description": "LocalGuard 本地离线远控/屏幕共享特征库，可直接编辑后于设置页重载。confidence 表示匹配置信度，非恶意判定。",
+  "rules": [
+    {
+      "id": "sunlogin",
+      "name": "向日葵远程控制",
+      "category": "remote_control",
+      "confidence": "high",
+      "process_names": ["SunloginClient", "SunloginService", "sunloginclient", "OraySunlogin"],
+      "path_keywords": ["sunlogin", "oray"],
+      "service_names": ["SunloginService"],
+      "evidence": "匹配向日葵远程控制常见进程/服务特征",
+      "advice": "如非本人安装使用，请卸载或关闭其开机自启与常驻服务"
+    },
+    {
+      "id": "todesk",
+      "name": "ToDesk 远程控制",
+      "category": "remote_control",
+      "confidence": "high",
+      "process_names": ["ToDesk", "ToDesk_Service", "ToDeskService"],
+      "path_keywords": ["todesk"],
+      "service_names": ["ToDesk_Service"],
+      "evidence": "匹配 ToDesk 常见进程/服务特征",
+      "advice": "确认是否为本人授权的远程协助；否则退出登录并卸载"
+    },
+    {
+      "id": "teamviewer",
+      "name": "TeamViewer",
+      "category": "remote_control",
+      "confidence": "high",
+      "process_names": ["TeamViewer", "TeamViewer_Service", "TVInstallRestore"],
+      "path_keywords": ["teamviewer"],
+      "service_names": ["TeamViewer", "TeamViewer_Service"],
+      "evidence": "匹配 TeamViewer 常见进程/服务特征",
+      "advice": "检查 TeamViewer 账户登录与无人值守访问设置"
+    },
+    {
+      "id": "anydesk",
+      "name": "AnyDesk",
+      "category": "remote_control",
+      "confidence": "high",
+      "process_names": ["AnyDesk", "AnyDeskSvc"],
+      "path_keywords": ["anydesk"],
+      "service_names": ["AnyDeskSvc"],
+      "evidence": "匹配 AnyDesk 常见进程/服务特征",
+      "advice": "检查是否已设置无人值守密码并确认近期连接记录"
+    },
+    {
+      "id": "rustdesk",
+      "name": "RustDesk",
+      "category": "remote_control",
+      "confidence": "high",
+      "process_names": ["rustdesk", "rustdesk-helper"],
+      "path_keywords": ["rustdesk"],
+      "service_names": ["RustDeskService"],
+      "evidence": "匹配 RustDesk 常见进程/服务特征",
+      "advice": "如非本人使用，请关闭常驻服务并撤销临时授权"
+    },
+    {
+      "id": "vnc",
+      "name": "VNC 系列远控",
+      "category": "remote_control",
+      "confidence": "medium",
+      "process_names": ["winvnc", "vncserver", "vncviewer", "tvnserver", "RealVNC", "TightVNC", "UltraVNC"],
+      "path_keywords": ["realvnc", "tightvnc", "ultravnc", "tigervnc"],
+      "service_names": ["UVNCService", "WinVNC", "TightVNC"],
+      "evidence": "匹配 VNC 系列远程桌面组件特征",
+      "advice": "确认监听端口是否仅限内网，并核查 VNC 认证密码强度"
+    },
+    {
+      "id": "parsec",
+      "name": "Parsec 远程桌面",
+      "category": "remote_control",
+      "confidence": "medium",
+      "process_names": ["parsec", "pservice"],
+      "path_keywords": ["parsec"],
+      "service_names": ["ParsecService"],
+      "evidence": "匹配 Parsec 常见进程/服务特征",
+      "advice": "确认账户设备授权列表与近期访问记录"
+    },
+    {
+      "id": "obs",
+      "name": "OBS 录屏/推流",
+      "category": "screen_capture",
+      "confidence": "medium",
+      "process_names": ["obs64", "obs32"],
+      "path_keywords": ["obs-studio"],
+      "service_names": [],
+      "evidence": "匹配 OBS Studio 录屏进程特征（无法仅凭进程名判断是否在录制）",
+      "advice": "如非本人开启，请检查进程启动来源与推流配置"
+    },
+    {
+      "id": "bandicam",
+      "name": "Bandicam 录屏",
+      "category": "screen_capture",
+      "confidence": "medium",
+      "process_names": ["bandicam"],
+      "path_keywords": ["bandicam"],
+      "service_names": [],
+      "evidence": "匹配 Bandicam 录屏进程特征（无法仅凭进程名判断是否在录制）",
+      "advice": "确认是否正在录制，非预期时结束进程并检查自启项"
+    }
+  ]
+}

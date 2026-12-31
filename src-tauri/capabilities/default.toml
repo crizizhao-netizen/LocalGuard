@@ -1,0 +1,10 @@
+identifier = "default"
+description = "LocalGuard 最小权限集：核心窗口与事件、原生文件/目录选择、本地桌面通知；不开放 http、shell 或文件系统任意访问"
+windows = ["main"]
+permissions = [
+  "core:default",
+  "dialog:allow-open",
+  "notification:allow-is-permission-granted",
+  "notification:allow-request-permission",
+  "notification:allow-notify"
+]

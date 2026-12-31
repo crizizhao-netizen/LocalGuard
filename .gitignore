@@ -1,0 +1,46 @@
+# ===== Node / Frontend =====
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===== Rust / Tauri build artifacts =====
+src-tauri/target/
+src-tauri/WixTools/
+src-tauri/NSIS/
+*.pdb
+*.dSYM/
+
+# ===== Local runtime data & backups =====
+data/
+*.db
+*.db-shm
+*.db-wal
+*.db.pending_restore
+pre_restore_*.db
+*.zip.bak
+
+# ===== Offline GeoIP user-imported databases =====
+rules/geoip/*.mmdb
+rules/geoip/*.json
+
+# ===== Logs & OS files =====
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== IDE / Editor =====
+.vscode/
+.idea/
+*.suo
+*.user
+*.sln.docstates
+
+# ===== Environment / secrets =====
+.env
+.env.*
+!.env.example
